@@ -24,6 +24,7 @@ Query output is tab-separated:
 log-2024-01  0.998147
 log-2024-02  0.871212
 ```
+CLI scores are rounded to six decimal places; ties sort by id.
 
 ## Caveats
 - Loads the whole JSON file for every command; fine for a few thousand small vectors.
