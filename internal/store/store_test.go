@@ -71,3 +71,10 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 		t.Fatalf("ids = %v", got)
 	}
 }
+
+func TestPutRejectsNonFiniteValues(t *testing.T) {
+	ix := New()
+	if err := ix.Put("bad", []float64{math.Inf(1)}); err == nil {
+		t.Fatal("expected non-finite error")
+	}
+}
